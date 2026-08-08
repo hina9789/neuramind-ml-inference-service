@@ -1,0 +1,13 @@
+services:
+  ml-inference:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: neuramind-ml-api:latest
+    container_name: neuramind-ml-container
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_PATH=/workspace/models/model.pkl
+      - SCALER_PATH=/workspace/models/scaler.pkl
+    restart: unless-stopped
